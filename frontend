@@ -1,0 +1,15 @@
+# ---------------- Streamlit UI ----------------
+st.title("📘 StudyMate - PDF Q&A Assistant")
+st.write("Upload a PDF, ask a question, and get AI-powered answers using Hugging Face models.")
+
+uploaded_file = st.file_uploader("📂 Upload PDF", type="pdf")
+
+if uploaded_file:
+    st.success("✅ PDF uploaded and processed!")
+
+    query = st.text_input("💡 Ask a question about your PDF:")
+
+    if query:
+        st.subheader("📌 AI Answer:")
+        st.write(response.generated_text)   # shows model answer
+        st.caption(f"🔍 Best chunk similarity score: {score:.2f}")
